@@ -86,9 +86,9 @@ In a letter she professed her love for athletics and determined that she
 would refrain.
 
 The most similar letter alignment is,<br/>
-ed she preferred<br/>
-er she professed<br/>
-.d...e......rr
+ed she preferred  
+er she professed  
+_d___e______rr
 
 By replacing four characters, the approximate local alignment is exact.
 The Levenshtein distance is therefore 4.
