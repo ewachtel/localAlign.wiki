@@ -752,8 +752,8 @@ Pseudorandom segments are approximately 40 bytes each. Alignments are
 scattered independently within each string.
 
 For 200Mb to 1600Mb the e1/d1 ratio was reduced and the string
-generation altered. Further, v~n+1~ = v~n~ + v~n~ and w~n+1~ = w~n~ +
-w~n~ . 90% of v, w are aligned with an edit distance percent of 33%. 10%
+generation altered. Further, v<sub>n+1</sub> = v<sub>n</sub> + v<sub>n</sub> and w<sub>n+1</sub> = w<sub>n</sub> +
+w<sub>n</sub>. 90% of v, w are aligned with an edit distance percent of 33%. 10%
 of v, w is pseudorandom string segments. In Table 3, we see O(n) time.
 
   v        w        charSz   e1   e2   d1   d2   f2    cacheSz   matchesSz   processMs
