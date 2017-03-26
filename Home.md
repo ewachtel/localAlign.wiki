@@ -85,10 +85,10 @@ I once loved a girl called Jane, who decided she preferred to abstain.
 In a letter she professed her love for athletics and determined that she
 would refrain.
 
-The most similar letter alignment is,
-ed she preferred
-er she professed
- d   e      rr
+The most similar letter alignment is,<br/>
+ed she preferred<br/>
+er she professed<br/>
+.d...e......rr
 
 By replacing four characters, the approximate local alignment is exact.
 The Levenshtein distance is therefore 4.
