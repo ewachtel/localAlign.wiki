@@ -5,7 +5,7 @@ Copyright © 2017 Ed Wachtel
 Content on this site is licensed under a [Creative Commons Attribution
 4.0 International License](http://creativecommons.org/licenses/by/4.0/)
 
-
+*\
 
 *In loving memory of my father Dr. Herbert L. Wachtel, an exceptional
 physician, a person of deep spirit and a dear friend*
