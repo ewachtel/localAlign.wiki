@@ -320,7 +320,7 @@ To avoid comparison of the same nodes with an equal or greater edit
 distance (wt.misses), we check for an equivalent previous node pair and
 check the edit distance before pushing it on the queue for a future
 comparison ( WtQ::insert(…) method of Figure 1).
-```
+```C++
 
 Wt wtWI(0,searchNd); //e.g. searchNd contains w\[0\] for char ‘a‘  
 \_wtQ.insert(wtWI,baseNd); //e.g. baseNd contains v\[0\] for char ‘a’  
