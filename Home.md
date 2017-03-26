@@ -101,24 +101,17 @@ lines in the poem that have a Levenshtein distance less than or equal to
 40% of the local alignment and have an alignment length greater than or
 equal to 6.
 
-We end up with the following local alignments,
+We end up with the following local alignments,  
+ed she preferred  
+er she professed  
+_d___e______rr
 
-ed she preferred
+_r  
+e  love  
+er love  
 
-er she professed
-
-d e rr
-
-r
-
-e love
-
-er love
-
-rm n t
-
-ec ided sh
-
+_rm_n___t  
+ec ided sh  
 ermined th
 
 The first local alignment has an edit distance of 4, alignment length of
@@ -144,17 +137,16 @@ Output: All substring pairs s, of v and w with local alignment length m
 
 There are two challenges to solving the problem.
 
-aligning two strings in less than O(n^2^ )
+aligning two strings in less than O(n<sup>2</sup>)
 
 Finding all potential local alignments
 
-With dynamic programming we can align the two strings in O(n^2^ ) time
+With dynamic programming we can align the two strings in O(n<sup>2</sup>) time
 and determine if they meet the edit distance criteria. However, this
 becomes unsustainable as strings v and w are increased in size.
 
 To find potential local alignments we could loop through each location
-in string v against all locations in string w. But again, this is O(n^2^
-) time and not sustainable as strings v and w are increased in size.
+in string v against all locations in string w. But again, this is O(n<sup>2</sup>) time and not sustainable as strings v and w are increased in size.
 
 To find all potential local alignments and align two strings in O(n)
 time, we bind the edit distance percent p by a required edit distance
@@ -285,45 +277,28 @@ For example, we will create a suffix tree for the below v, w strings for
 e1=1, d1=3, k1=3. The cacheStructure contains the next index into the
 string, in case the suffix tree needs to be expanded beyond length k1.
 
-v=abcdacdbadb
+v=abcdacdbadb  
+01234567890  
+w=aadcbcd  
+0123456  
 
-01234567890
+v:  
+h-&gt;a-&gt;b-&gt;c startOffset=0, cacheStructure=3  
+&nbsp;&nbsp;&nbsp;-&gt;c-&gt;d startOffset=4, cacheStructure=7  
+&nbsp;&nbsp;&nbsp;-&gt;d-&gt;b startOffset=8  
+-&gt;b-&gt;c-&gt;d startOffset=1, cacheStructure=4  
+&nbsp;-&gt;a-&gt;d startOffset=7, cacheStructure=10  
+&nbsp;-&gt;c-&gt;d-&gt;a startOffset=2, cacheStructure=5  
+&nbsp;&nbsp;&nbsp;-&gt;d-&gt;b startOffset=5, cacheStructure=8  
+&nbsp;-&gt;d-&gt;a-&gt;c startOffset=3, cacheStructure=6  
+&nbsp;&nbsp;&nbsp;-&gt;b-&gt;a startOffset=6, cacheStructure=9  
 
-w=aadcbcd
-
-0123456
-
-v:
-
-h-&gt;a-&gt;b-&gt;c startOffset=0, cacheStructure=3
-
--&gt;c-&gt;d startOffset=4, cacheStructure=7
-
--&gt;d-&gt;b startOffset=8
-
--&gt;b-&gt;c-&gt;d startOffset=1, cacheStructure=4
-
--&gt;a-&gt;d startOffset=7, cacheStructure=10
-
--&gt;c-&gt;d-&gt;a startOffset=2, cacheStructure=5
-
--&gt;d-&gt;b startOffset=5, cacheStructure=8
-
--&gt;d-&gt;a-&gt;c startOffset=3, cacheStructure=6
-
--&gt;b-&gt;a startOffset=6, cacheStructure=9
-
-w:
-
-h-&gt;a-&gt;a-&gt;d startOffset=0, cacheStructure=3
-
--&gt;d-&gt;c startOffset=1, cacheStructure=4
-
--&gt;d-&gt;c-&gt;b startOffset=2, cacheStructure=5
-
--&gt;c-&gt;b-&gt;c startOffset=3, cacheStructure=6
-
--&gt;b-&gt;c-&gt;d startOffset=4
+w:  
+h-&gt;a-&gt;a-&gt;d startOffset=0, cacheStructure=3  
+&nbsp;&nbsp;&nbsp;-&gt;d-&gt;c startOffset=1, cacheStructure=4  
+&nbsp;-&gt;d-&gt;c-&gt;b startOffset=2, cacheStructure=5  
+&nbsp;-&gt;c-&gt;b-&gt;c startOffset=3, cacheStructure=6  
+&nbsp;-&gt;b-&gt;c-&gt;d startOffset=4  
 
 We traverse w against v for a maximum edit distance of 1 and distance of
 k1=3. We can search in any order so long as all paths are crossed. As an
@@ -555,7 +530,7 @@ substring with a base to an integer.
 For example, if the set of characters are CGAT, a converter map is
 created for the characters C-&gt;0, G-&gt;1, A-&gt;2, T-&gt;3. If the
 string is AGGTAGACCG, it is converted to 2113211001. If k1=3, the suffix
-map becomes 211~4~-&gt;0,4 113~4~-&gt;1 132~4~-&gt;2 321~4~-&gt;3 …
+map becomes 211<sub>4</sub>-&gt;0,4 113<sub>4</sub>-&gt;1 132<sub>4</sub>-&gt;2 321<sub>4</sub>-&gt;3 …
 
 All k1 units of string w are converted through use of the converter map
 and string to integer utility function into integers. A query for each
