@@ -66,7 +66,7 @@ sequences.<sup>1</sup> To find all subsequences that are similar within two
 sequences, for example two DNA genes, we will call the All Local
 Alignments problem. This paper describes a technique to find all
 similarities between two sequences, for example two protozoan genomes or
-two mammal genomes.^2^ The query finds all local alignments in time O(n)
+two mammal genomes.<sup>2</sup> The query finds all local alignments in time O(n)
 with respect to string size and total alignments found.
 
 Introduction
@@ -82,17 +82,13 @@ For example, we may want to know the longest similar letter alignment
 between the lines of this poem.
 
 I once loved a girl called Jane, who decided she preferred to abstain.
-
 In a letter she professed her love for athletics and determined that she
 would refrain.
 
 The most similar letter alignment is,
-
 ed she preferred
-
 er she professed
-
-d e rr
+ d   e      rr
 
 By replacing four characters, the approximate local alignment is exact.
 The Levenshtein distance is therefore 4.
