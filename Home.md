@@ -321,114 +321,105 @@ distance (wt.misses), we check for an equivalent previous node pair and
 check the edit distance before pushing it on the queue for a future
 comparison ( WtQ::insert(…) method of Figure 1).
 ```C++
+   Wt wtWI(0,searchNd); //e.g. searchNd contains w[0] for char a
+   _wtQ.insert(wtWI,baseNd);  //e.g. baseNd contains v[0] for char a
+   findMatches(_wtQ);
+  
+   void findMatches(Queue& _wtQ)
+   {
+      Wt wtNd;
+      NodePtr baseNd;
+      NodePtr searchNd;
 
-Wt wtWI(0,searchNd); //e.g. searchNd contains w\[0\] for char ‘a‘  
-\_wtQ.insert(wtWI,baseNd); //e.g. baseNd contains v\[0\] for char ‘a’  
-findMatches(\_wtQ);  
+      while( _wtQ.popFront(weight,baseNd) ) {
+         int wt=weight._misses; //wt includes comparison to baseNd
+         searchNd=weight._searchNd;
 
-void findMatches(Queue& \_wtQ)  
-{
-   Wt wtNd;
-   NodePtr baseNd;
-   NodePtr searchNd;
+         //get max misses allowed for current _offset into suffix tree
+         //_maxWt is edit distance e for _minHitSz (d) chars
+         int maxWtMult=_maxWt; 
+         if( baseNd->_offset+1 >= _minHitSz || searchNd->_offset+1 >= _minHitSz) {
+            int size=max(baseNd->_offset + 1, searchNd->_offset+1);
+            int mult=size/_minHitSz;
+            mult+=1; //next char one more even if size%_minHitSz=0
+            maxWtMult=_maxWt*mult;
+         }
 
-   **while(** \_wtQ**.**popFront**(**weight**,**baseNd**)** **)** **{**
-      int wt**=**weight**.**\_misses**;** //wt includes comparison to baseNd
-      searchNd**=**weight**.**\_searchNd**;**
+         if( baseNd->_offset + 1 >= _cacheLen && searchNd->_offset + 1 >= _cacheLen ) {
+            if(searchNd->getEndChar(_search) == baseNd->getEndChar(_base)) {
+               int size =(baseNd->_offset + 1 + searchNd->_offset + 1 )/2;
+               //phase 1 complete for this alignment
+               _cache.add(wt,searchNd,baseNd,size); 
+               continue; 
+            }
+         }
 
-//get max misses allowed for current \_offset into suffix tree
-//\_maxWt is edit distance e for \_minHitSz (d) chars
-int maxWtMult**=**\_maxWt**;**
-**if(** baseNd**-&gt;**\_offset**+**1 **&gt;=** \_minHitSz **||**
-searchNd**-&gt;**\_offset**+**1 **&gt;=** \_minHitSz**)** **{**
-int size**=**max**(**baseNd**-&gt;**\_offset **+** 1**,**
-searchNd**-&gt;**\_offset**+**1**);**
-int mult**=**size**/**\_minHitSz**;**
-mult**+=**1**;** //next char one more even if size%\_minHitSz=0
-maxWtMult**=**\_maxWt**\***mult**;**
-**}**
-**if(** baseNd**-&gt;**\_offset **+** 1 **&gt;=** \_cacheLen **&&**
-searchNd**-&gt;**\_offset **+** 1 **&gt;=** \_cacheLen **)** **{**
-**if(**searchNd**-&gt;**getEndChar**(**\_search**)** **==**
-baseNd**-&gt;**getEndChar**(**\_base**))** **{**
-int size **=(**baseNd**-&gt;**\_offset **+** 1 **+**
-searchNd**-&gt;**\_offset **+** 1 **)/**2**;**
-//phase 1 complete for this alignment
-\_cache**.**add**(**wt**,**searchNd**,**baseNd**,**size**);**
-**continue;**
-**}**
-**}**
+        Node::Edges_v &edges=baseNd->getEdges(); 
+        size_t eSize=edges.size();
+         //check all edges on base=v
+         for(size_t i=0; i<eSize; i++) {
+            NodePtr nextBaseNd = edges[i];
+            //increment baseNd only
+            if(wt < maxWtMult) {
+               Wt wtWI(wt+1,searchNd);
+               logDebug( "extra base letter, next base node, no change to search node " );
+               _wtQ.insert(wtWI,nextBaseNd); //try missing letter e.g. in patternthing thng
+            }
 
-Node::Edges\_v &edges=baseNd-&gt;getEdges();
-size\_t eSize=edges.size();
-//check all edges on base=v
-for(size\_t i=0; i&lt;eSize; i++) {
-NodePtr nextBaseNd = edges\[i\];
-//increment baseNd only
-if(wt &lt; maxWtMult) {
-Wt wtWI(wt+1,searchNd);
-logDebug( "extra base letter, next base node, no change to search node "
-);
-\_wtQ.insert(wtWI,nextBaseNd); //try missing letter e.g. in
-pattern“thing” thng
-}
+            //increment baseNd and searchNd
+            if( searchNd->hasEdges() ) {
+               //e.g. for w startOffset=0 has 2 edges a,d
+               Node::Edges_v &edges=searchNd->getEdges(); 
+               size_t eSize=edges.size();
+               //check all edges on searchNd
+               for(size_t i=0; i<eSize; i++) {
+                  NodePtr nextSearchNd=edges[i];
+                  int passWt=wt;
+                  if(nextSearchNd->getEndChar(_search) != 
+                    nextBaseNd->getEndChar(_base)) {                    
+                     passWt++;  //char mismatch
+                  }
+                  if( passWt <= maxWtMult ) {
+                     Wt wtWI(passWt,nextSearchNd)
+                     _wtQ.insert(wtWI,nextBaseNd); //try mismatch for e.g. thing theng
+                  }
+               }
+            }
+         }
 
-//increment baseNd and searchNd
-if( searchNd-&gt;hasEdges() ) {
-//e.g. for w startOffset=0 has 2 edges a,d
-Node::Edges\_v &edges=searchNd-&gt;getEdges();
-size\_t eSize=edges.size();
-//check all edges on searchNd
-for(size\_t i=0; i&lt;eSize; i++) {
-NodePtr nextSearchNd=edges\[i\];
-int passWt=wt;
-if(nextSearchNd-&gt;getEndChar(\_search) !=
-nextBaseNd-&gt;getEndChar(\_base)) {
-passWt++; //char mismatch
-}
-if( passWt &lt;= maxWtMult ) {
-Wt wtWI(passWt,nextSearchNd)
-\_wtQ.insert(wtWI,nextBaseNd); //try mismatch for e.g. “thing” theng
-}
-}
-}
-}
-
-//increment search and not base
-if( searchNd-&gt;hasEdges() && wt &lt; maxWtMult ) {
-Node::Edges\_v &edges=searchNd-&gt;getEdges();
-size\_t eSize=edges.size();
-//check all edges on searchNd
-for(size\_t i=0; i&lt;eSize; i++) {
-NodePtr nextSearchNd=edges\[i\];
-Wt wtWI(wt+1,nextSearchNd);
-logDebug( "extra letter in search pattern");
-//nextSearchNd,baseNd
-\_wtQ.insert(wtWI,baseNd); //try extra letter e.g. in pattern “thing”
-thinng
-}
-} 
-//"next \_wtQ"
-}
-//"done"
-}
+         //increment search and not base
+         if( searchNd->hasEdges() && wt < maxWtMult ) {
+            Node::Edges_v &edges=searchNd->getEdges();
+            size_t eSize=edges.size();
+            //check all edges on searchNd
+            for(size_t i=0; i<eSize; i++) {
+               NodePtr nextSearchNd=edges[i];
+               Wt wtWI(wt+1,nextSearchNd);
+               logDebug( "extra letter in search pattern");
+               //nextSearchNd,baseNd
+               _wtQ.insert(wtWI,baseNd); //try extra letter e.g. in pattern thing thinng
+            }
+         }
+         //"next _wtQ"
+      }
+      //"done"
+   }
 }
 
-//To avoid duplicate nodes on the \_wtQ, we check for duplication in
-call from \_wtQ.insert(…)
+//To avoid duplicate nodes on the _wtQ, we check for duplication in call from _wtQ.insert()
 void WtQ::insert( Wt &wt, NodePtr baseNd )
 {
-Key\_p proc(baseNd,wt.getSearchNd\_p()); //form unique key
-if(\_onQ.find(proc) != \_onQ.end()) {
-if(\_onQ\[proc\] &lt;= wt.\_misses) {
-return;
+   Key_p  proc(baseNd,wt.getSearchNd_p()); //form unique key
+   if(_onQ.find(proc) != _onQ.end()) {
+      if(_onQ[proc] <= wt._misses) {
+         return;
+      } 
+   }
+   _q->push_back(wt, baseNd);
+   _onQ[proc]=wt._misses;
 }
-}
-\_q-&gt;push\_back(wt, baseNd);
-\_onQ\[proc\]=wt.\_misses;
-}
-```
 
+```
 Figure 1 Pseudocode to search one suffix tree against another
 
 Phase 1, method 2, zero edit distance
