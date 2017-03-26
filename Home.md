@@ -81,11 +81,11 @@ align exactly.
 For example, we may want to know the longest similar letter alignment
 between the lines of this poem.
 
-I once loved a girl called Jane, who decided she preferred to abstain.
+I once loved a girl called Jane, who decided she preferred to abstain.  
 In a letter she professed her love for athletics and determined that she
 would refrain.
 
-The most similar letter alignment is,<br/>
+The most similar letter alignment is,  
 ed she preferred  
 er she professed  
 _d___e______rr
