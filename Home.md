@@ -478,41 +478,29 @@ A local alignment is identified when expansion in the forward direction
 or in the backward direction reaches distance f2. For example, given the
 following parameters and two strings,
 
-p1=0/6
-
-p2=1/3
-
-f2=12
-
-v=AGTAGGTAAGTGA**AGGAAG**CGGCATGAATATA
-
-w=AGTGATCATATGC**AGGAAG**CATCAGGCATACG
+p1=0/6  
+p2=1/3  
+f2=12  
+v=AGTAGGTAAGTGA**AGGAAG**CGGCATGAATATA    
+w=AGTGATCATATGC**AGGAAG**CATCAGGCATACG  
 
 We see the phase 1 potential local alignment AGGAAG. Because phase 2
 p2=1/3, we have a carry of c=2 from phase 1, since the total alignment
 percent equals p2.
 
-The forward alignment is:
+The forward alignment is:  
+**AGGAAG**CGGCATGAATA (v)  
+**AGGAAG**CATCAGGCATA (w)  
+&gt;&gt;&gt;1&gt;&gt;2&gt;&gt;1&gt;&gt;1&gt;&gt;0 (carry)  
 
-**AGGAAG**CGGCATGAATA (v)
+The backward alignment is:  
+AGTAGGTAAGTGA**AGGAAG** (v)  
+AGTGATCATATGC**AGGAAG** (w)  
+&lt;&lt;&lt;0&lt;&lt;1&lt;&lt;2&lt;&lt;2&lt;&lt;1 (carry)  
 
-**AGGAAG**CATCAGGCATA (w)
-
-&gt;&gt;&gt;1&gt;&gt;2&gt;&gt;1&gt;&gt;1&gt;&gt;0 (carry)
-
-The backward alignment is:
-
-AGTAGGTAAGTGA**AGGAAG** (v)
-
-AGTGATCATATGC**AGGAAG** (w)
-
-&lt;&lt;&lt;0&lt;&lt;1&lt;&lt;2&lt;&lt;2&lt;&lt;1 (carry)
-
-Total alignment is the union of forward and backward alignments:
-
-AGTAGGTAAGTGA**AGGAAG**CGGCATGAATA
-
-AGCGATCATATGC**AGGAAG**CATCAGGCATA
+Total alignment is the union of forward and backward alignments:  
+AGTAGGTAAGTGA**AGGAAG**CGGCATGAATA  
+AGCGATCATATGC**AGGAAG**CATCAGGCATA  
 
 We see that the phase 1 carry is used twice. This means that the total
 density may be somewhat above the p2 limit for some alignments. Thus,
@@ -543,42 +531,29 @@ Separate alignments within large alignments are returned in the All
 Local Alignment query. For example, the following string comparison
 returns relevant local alignments within a larger local alignment.
 
-p1=1/3
+p1=1/3  
+p2=1/3  
+f2=10  
+v=PSHLQYHERTHTGEKPYECHQCGQAFKKCSLLQRHKRTHTGEKPYE-CNQCGKAFAQ  
+w=HSHLQCHKRTHTGEKPYECNQCGKFSQHGLLQRHKRTHTGEKPYMNVINMVKPLHNS  
 
-p2=1/3
-
-f2=10
-
-v=PSHLQYHERTHTGEKPYECHQCGQAFKKCSLLQRHKRTHTGEKPYE-CNQCGKAFAQ
-
-w=HSHLQCHKRTHTGEKPYECNQCGKFSQHGLLQRHKRTHTGEKPYMNVINMVKPLHNS
-
-local alignments:
+local alignments:  
 
 (startI,endI)
 
-(1,52)
-
-SHLQYHERTHTGEKPYECHQCGQAFKKCSLLQRHKRTHTGEKPYE-CNQCGK
-
-SHLQCHKRTHTGEKPYECNQCGKFSQHGLLQRHKRTHTGEKPYMNVINMVK
-
+(1,52)  
+SHLQYHERTHTGEKPYECHQCGQAFKKCSLLQRHKRTHTGEKPYE-CNQCGK  
+SHLQCHKRTHTGEKPYECNQCGKFSQHGLLQRHKRTHTGEKPYMNVINMVK  
 (1,51)
 
-(29,56)
-
-SLLQRHKRTHTGEKPYE-CNQCGKAFAQ
-
-SHLQCHKRTHTGEKPYECNQCGKFSQ
-
+(29,56)  
+SLLQRHKRTHTGEKPYE-CNQCGKAFAQ  
+SHLQCHKRTHTGEKPYECNQCGKFSQ  
 (1,26)
 
-(3,16)
-
-LQYHERTHTGEKPY
-
-LQRHKRTHTGEKPY
-
+(3,16)  
+LQYHERTHTGEKPY  
+LQRHKRTHTGEKPY  
 (30,43)
 
 This is accomplished by tracking the f2 units within the previous local
@@ -590,35 +565,27 @@ In the above example the full local alignment is divided into f2
 sections. We see that (vi,wi) of (29,1) and (3,30) do not lie within any
 of the f2 sections and are therefore expanded.
 
-f2 segments of v, w:
-
+f2 segments of v, w:  
 (startfI,endfI)
 
-(1,10) (11,20) (21,30) (31,40) (41,52)
-
-v=SHLQYHERTHTGEKPYECHQCGQAFKKCSLLQRHKRTHTGEKPYE-CNQCGK
-
-w=SHLQCHKRTHTGEKPYECNQCGKFSQHGLLQRHKRTHTGEKPYMNVINMVK
+(1,10) (11,20) (21,30) (31,40) (41,52)  
+v=SHLQYHERTHTGEKPYECHQCGQAFKKCSLLQRHKRTHTGEKPYE-CNQCGK  
+w=SHLQCHKRTHTGEKPYECNQCGKFSQHGLLQRHKRTHTGEKPYMNVINMVK  
 
 In addition to comparison between two strings, alignments within a
 larger alignment allow a researcher to compare a sequence against itself
 to identify functional, structural or evolutionary use of subsequence
 patterns. Below is a comparison of the above v sequence against itself.
 
-v=PSHLQYHERTHTGEKPYECHQCGQAFKKCSLLQRHKRTHTGEKPYE-CNQCGKAFAQ
-
+v=PSHLQYHERTHTGEKPYECHQCGQAFKKCSLLQRHKRTHTGEKPYE-CNQCGKAFAQ  
 v’=PSHLQYHERTHTGEKPYECHQCGQAFKKCSLLQRHKRTHTGEKPYE-CNQCGKAFAQ
 
-local alignment:
-
+local alignment:  
 (startI,endI)
 
-(1,25)
-
-SLLQRHKRTHTGEKPYE-CNQCGKAF
-
-SHLQYHERTHTGEKPYECHQCGQAF
-
+(1,25)  
+SLLQRHKRTHTGEKPYE-CNQCGKAF  
+SHLQYHERTHTGEKPYECHQCGQAF  
 (29,54)
 
 Phase 2 expansion by units
@@ -629,12 +596,9 @@ in units of length d2. The end of a unit alignment must be a matched
 character. However, the end of a unit alignment does not have to be at
 the end of the unit. For example for d2=3 v=abcdefgh w=abdefkg:
 
-unit to check -&gt; alignment
-
-v=abc w=abd -&gt; v=ab w=ab
-
-v=cde w=def -&gt; v=cde w=de
-
+unit to check -&gt; alignment  
+v=abc w=abd -&gt; v=ab w=ab  
+v=cde w=def -&gt; v=cde w=de  
 v=fgh w=fkg -&gt; v=fg w=fkg
 
 To end on a character match, the algorithm saves the best end character
@@ -642,90 +606,55 @@ match during the comparison algorithm. To do this, a modification of the
 Levenshtein algorithm is used where endPt contains the best matching end
 character if any:
 
-void align(const string& v,const string& w,const int maxWt,Point& endPt
-)
+```C++
 
-{
+   void align(const string& v,const string& w,const int maxWt,Point& endPt )
+   {
+      _d[0][0] = 0;
+      for(int i=1; i <= v.size(); ++i) _d[i][0] = i;
+      for(int i=1; i <= w.size(); ++i) _d[0][i] = i;
 
-\_d\[0\]\[0\] = 0;
+      for(int i=1; i <= v.size(); ++i) {
+         for(int j=1; j <= w.size(); ++j) {
+            bool prevEq=v[i-1] == w[j-1];
+            unsigned int eqWt = _d[i - 1][j - 1] + (prevEq ? 0 : 1);
+            _d[i][j] = min(min( _d[i - 1][j] + 1, _d[i][j - 1] + 1), eqWt );
+            if( prevEq && _d[i][j] == eqWt && eqWt <= maxWt) {
+                  //endPt.update(Ö) maximizes comparison depth and minimizes wt  
+                  endPt.update(i-1,j-1,eqWt);
+            }
+         }
+      }
+   }
 
-for(int i=1; i &lt;= v.size(); ++i) \_d\[i\]\[0\] = i;
+   //The best point is saved in _offSetV, _offsetW and _wt:
+   bool Point::update(const int offsetV,const int offsetW,const int wt)
+   {
+      if(offsetV <= _offsetV && offsetW <= _offsetW )
+         errorExit("new update can not be behind old point");
 
-for(int i=1; i &lt;= w.size(); ++i) \_d\[0\]\[i\] = i;
+      //allow string comparison to go as far out as possible
+      if(offsetV > _offsetV && offsetW > _offsetW)
+         ;
+      //One of these must be true: 
+      //(offsetV > _offsetV && offsetW <= _offsetW ) || (offsetW > _offsetW && offsetV <= _offsetV)
+      else if(wt < _wt)
+         ;
+      else if(_wt < wt)
+         return false;
+      //wt =, so take longest pair of strings
+      else if(offsetV >= _offsetV && offsetW >= _offsetW)
+         ;
+      else if( abs(_offsetV-_offsetW) < abs(offsetV-offsetW) )
+         return false;
 
-for(int i=1; i &lt;= v.size(); ++i) {
+      _offsetV=offsetV;
+      _offsetW=offsetW;
+      _wt=wt;
+      return true;
+   }
 
-for(int j=1; j &lt;= w.size(); ++j) {
-
-bool prevEq=v\[i-1\] == w\[j-1\];
-
-unsigned int eqWt = \_d\[i - 1\]\[j - 1\] + (prevEq ? 0 : 1);
-
-\_d\[i\]\[j\] = min(min( \_d\[i - 1\]\[j\] + 1, \_d\[i\]\[j - 1\] + 1),
-eqWt );
-
-if( prevEq && \_d\[i\]\[j\] == eqWt && eqWt &lt;= maxWt) {
-
-//endPt.update(…) maximizes comparison depth and minimizes wt
-
-endPt.update(i-1,j-1,eqWt);
-
-}
-
-}
-
-}
-
-}
-
-//The best point is saved in \_offSetV, \_offsetW and \_wt:
-
-bool Point::update(const int offsetV,const int offsetW,const int wt)
-
-{
-
-if(offsetV &lt;= \_offsetV && offsetW &lt;= \_offsetW )
-
-errorExit("new update can not be behind old point");
-
-*//allow string comparison to go as far out as possible*
-
-if(offsetV &gt; \_offsetV && offsetW &gt; \_offsetW)
-
-;
-
-//One of these must be true:
-
-//(offsetV &gt; \_offsetV && offsetW &lt;= \_offsetW ) || (offsetW &gt;
-\_offsetW && offsetV &lt;= \_offsetV)
-
-else if(wt &lt; \_wt)
-
-;
-
-else if(\_wt &lt; wt)
-
-return false;
-
-//wt =, so take longest pair of strings
-
-else if(offsetV &gt;= \_offsetV && offsetW &gt;= \_offsetW)
-
-;
-
-else if( abs(\_offsetV-\_offsetW) &lt; abs(offsetV-offsetW) )
-
-return false;
-
-\_offsetV=offsetV;
-
-\_offsetW=offsetW;
-
-\_wt=wt;
-
-return true;
-
-}
+```
 
 Figure 2 Levenshtein algorithm with best matching end character
 
