@@ -62,7 +62,7 @@ Abstract
 Sequence alignment is used in bioinformatics with DNA, RNA and proteins
 to identify similarities between two sequences that may be due to
 functional, structural or evolutionary similarities between the
-sequences.^1^ To find all subsequences that are similar within two
+sequences.<sup>1</sup> To find all subsequences that are similar within two
 sequences, for example two DNA genes, we will call the All Local
 Alignments problem. This paper describes a technique to find all
 similarities between two sequences, for example two protozoan genomes or
