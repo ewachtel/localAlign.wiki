@@ -5,7 +5,6 @@ Copyright © 2017 Ed Wachtel
 Content on this site is licensed under a [Creative Commons Attribution
 4.0 International License](http://creativecommons.org/licenses/by/4.0/)
 
-\*
 
 *In loving memory of my father Dr. Herbert L. Wachtel, an exceptional
 physician, a person of deep spirit and a dear friend*
@@ -756,15 +755,15 @@ generation altered. Further, v<sub>n+1</sub> = v<sub>n</sub> + v<sub>n</sub> and
 w<sub>n</sub>. 90% of v, w are aligned with an edit distance percent of 33%. 10%
 of v, w is pseudorandom string segments. In Table 3, we see O(n) time.
 
-  v        w        charSz   e1   e2   d1   d2   f2    cacheSz   matchesSz   processMs
-  -------- -------- -------- ---- ---- ---- ---- ----- --------- ----------- -----------
-  32Mb     32Mb     4        0    5    20   15   200   67745     60029       179543
-  64Mb     64Mb     4        0    5    21   15   200   131309    119954      377449
-  100Mb    100Mb    4        0    5    21   15   200   206204    187113      569124
-  200Mb    200Mb    4        0    1    22   3    44    135370    132768      715000
-  400Mb    400Mb    4        0    1    23   3    46    515080    511412      1458000
-  800Mb    800Mb    4        0    1    24   3    48    2004192   1994208     2714000
-  1600Mb   1600Mb   4        0    1    25   3    50    6100736   6078784     5428000
+| v        | w        | charSz   | e1   | e2   | d1   | d2   | f2    | cacheSz   | matchesSz   | processMs
+| -------- | -------- | -------- | ---- | ---- | ---- | ---- | ----- | --------- | ----------- | -----------
+| 32Mb     | 32Mb     | 4        | 0    | 5    | 20   | 15   | 200   | 67745     | 60029       | 179543
+| 64Mb     | 64Mb     | 4        | 0    | 5    | 21   | 15   | 200   | 131309    | 119954      | 377449
+| 100Mb    | 100Mb    | 4        | 0    | 5    | 21   | 15   | 200   | 206204    | 187113      | 569124
+| 200Mb    | 200Mb    | 4        | 0    | 1    | 22   | 3    | 44    | 135370    | 132768      | 715000
+| 400Mb    | 400Mb    | 4        | 0    | 1    | 23   | 3    | 46    | 515080    | 511412      | 1458000
+| 800Mb    | 800Mb    | 4        | 0    | 1    | 24   | 3    | 48    | 2004192   | 1994208     | 2714000
+| 1600Mb   | 1600Mb   | 4        | 0    | 1    | 25   | 3    | 50    | 6100736   | 6078784     | 5428000
 
 Table 3 High Alignment All local Alignments
 
@@ -781,15 +780,15 @@ about 4 times each time v and w are doubled. Pseudorandom aligned
 strings climb from 1 at v, w of 200Mb to 22 at v, w of 1600Mb. We see
 O(n) time in relation to v, w string size and cacheSz.
 
-  v        w        charSz   e1   e2   d1   d2   f2    cacheSz   matchesSz   processMs
-  -------- -------- -------- ---- ---- ---- ---- ----- --------- ----------- -----------
-  32Mb     32Mb     4        0    5    20   15   200   690       1           105372
-  64Mb     64Mb     4        0    5    20   15   200   2855      1           227884
-  100Mb    100Mb    4        0    5    20   15   200   6687      1           363071
-  200Mb    200Mb    4        0    5    20   15   200   27318     2           713594
-  400Mb    400Mb    4        0    5    20   15   200   108302    4           1417017
-  800Mb    800Mb    4        0    5    20   15   200   436148    9           2904361
-  1600Mb   1600Mb   4        0    5    20   15   200   1746649   23          6189928
+| v        | w        | charSz   | e1   | e2   | d1   | d2   | f2    | cacheSz   | matchesSz   | processMs
+| -------- | -------- | -------- | ---- | ---- | ---- | ---- | ----- | --------- | ----------- | -----------
+| 32Mb     | 32Mb     | 4        | 0    | 5    | 20   | 15   | 200   | 67745     | 60029       | 179543
+| 64Mb     | 64Mb     | 4        | 0    | 5    | 21   | 15   | 200   | 131309    | 119954      | 377449
+| 100Mb    | 100Mb    | 4        | 0    | 5    | 21   | 15   | 200   | 206204    | 187113      | 569124
+| 200Mb    | 200Mb    | 4        | 0    | 1    | 22   | 3    | 44    | 135370    | 132768      | 715000
+| 400Mb    | 400Mb    | 4        | 0    | 1    | 23   | 3    | 46    | 515080    | 511412      | 1458000
+| 800Mb    | 800Mb    | 4        | 0    | 1    | 24   | 3    | 48    | 2004192   | 1994208     | 2714000
+| 1600Mb   | 1600Mb   | 4        | 0    | 1    | 25   | 3    | 50    | 6100736   | 6078784     | 5428000
 
 Table 4 Embedded 3000 byte alignment with segment length (d1) constant
 
@@ -798,15 +797,15 @@ local alignments (cacheSz) remains about constant. There is one
 pseudorandom aligned string at 1600Mb. We see O(n) time in relation to
 v, w string size.
 
-  v        w        charSz   e1   e2   d1   d2   f2    cacheSz   matchesSz   processMs
-  -------- -------- -------- ---- ---- ---- ---- ----- --------- ----------- -----------
-  32Mb     32Mb     4        0    5    20   15   250   703       1           120225
-  64Mb     64Mb     4        0    5    20   15   250   2845      1           221976
-  100Mb    100Mb    4        0    5    20   15   250   6800      1           362808
-  200Mb    200Mb    4        0    5    21   15   250   6869      1           740767
-  400Mb    400Mb    4        0    5    22   15   250   6791      1           1498402
-  800Mb    800Mb    4        0    5    23   15   250   6922      1           3022544
-  1600Mb   1600Mb   4        0    5    24   15   250   6794      2           6267459
+| v        | w        | charSz   | e1   | e2   | d1   | d2   | f2    | cacheSz   | matchesSz   | processMs
+| -------- | -------- | -------- | ---- | ---- | ---- | ---- | ----- | --------- | ----------- | -----------
+| 32Mb     | 32Mb     | 4        | 0    | 5    | 20   | 15   | 250   | 703       | 1           | 120225
+| 64Mb     | 64Mb     | 4        | 0    | 5    | 20   | 15   | 250   | 2845      | 1           | 221976
+| 100Mb    | 100Mb    | 4        | 0    | 5    | 20   | 15   | 250   | 6800      | 1           | 362808
+| 200Mb    | 200Mb    | 4        | 0    | 5    | 21   | 15   | 250   | 6869      | 1           | 740767
+| 400Mb    | 400Mb    | 4        | 0    | 5    | 22   | 15   | 250   | 6791      | 1           | 1498402
+| 800Mb    | 800Mb    | 4        | 0    | 5    | 23   | 15   | 250   | 6922      | 1           | 3022544
+| 1600Mb   | 1600Mb   | 4        | 0    | 5    | 24   | 15   | 250   | 6794      | 2           | 6267459
 
 Table 5 Embedded 3000 byte Local Alignment with incremented segment
 length (d1)
