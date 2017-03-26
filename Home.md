@@ -54,7 +54,7 @@ Alignment](#validation-for-strings-with-embedded-single-alignment)
 
 [References](#references)
 
- {#section .TOCHeading}
+
 
 Abstract
 ========
