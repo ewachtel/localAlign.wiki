@@ -5,7 +5,7 @@ Copyright © 2017 Ed Wachtel
 Content on this site is licensed under a [Creative Commons Attribution
 4.0 International License](http://creativecommons.org/licenses/by/4.0/)
 
-*\
+*
 
 *In loving memory of my father Dr. Herbert L. Wachtel, an exceptional
 physician, a person of deep spirit and a dear friend*
@@ -698,21 +698,21 @@ minimum length required for a potential local alignment (d1), the number
 of phase 1 potential alignments (cacheSz), is controlled. v, w strings
 are expanded with O(n) time in relation to v, w size and cacheSz.
 
-  v        w        charSz   e1   e2   d1   d2   f2   cacheSz   matchesSz   processMs
-  -------- -------- -------- ---- ---- ---- ---- ---- --------- ----------- -----------
-  3.2Kb    3.2KB    4        0    1    3    3    12   119612    29069       806
-  6.4Kb    6.4Kb    4        0    1    3    3    12   478599    118000      3757
-  10Kb     10Kb     4        0    1    4    3    24   292927    18199       2473
-  40Kb     40Kb     4        0    1    6    3    24   293565    79208       4264
-  160Kb    160Kb    4        0    1    8    3    24   291879    180681      7966
-  640Kb    640Kb    4        0    1    10   3    24   293413    265892      13086
-  1Mb      1Mb      4        0    1    12   3    24   44405     44020       4834
-  4Mb      4Mb      4        0    1    14   3    28   44704     44305       13888
-  16Mb     16Mb     4        0    1    16   3    32   44879     44683       49267
-  64Mb     64Mb     4        0    1    18   3    36   44840     44734       200312
-  100Mb    100Mb    4        0    1    20   3    40   6942      6934        312600
-  400Mb    400Mb    4        0    1    20   3    40   108490    108355      1453171
-  1600Mb   1600Mb   4        0    1    20   3    40   1744935   1742740     5916841
+  v        |w        |charSz   |e1   |e2   |d1   |d2   |f2   |cacheSz   |matchesSz   |processMs
+  -------- |-------- |-------- |---- |---- |---- |---- |---- |--------- |----------- |-----------
+  3.2Kb    |3.2KB    |4        |0    |1    |3    |3    |12   |119612    |29069       |806
+  6.4Kb    |6.4Kb    |4        |0    |1    |3    |3    |12   |478599    |118000      |3757
+  10Kb     |10Kb     |4        |0    |1    |4    |3    |24   |292927    |18199       |2473
+  40Kb     |40Kb     |4        |0    |1    |6    |3    |24   |293565    |79208       |4264
+  160Kb    |160Kb    |4        |0    |1    |8    |3    |24   |291879    |180681      |7966
+  640Kb    |640Kb    |4        |0    |1    |10   |3    |24   |293413    |265892      |13086
+  1Mb      |1Mb      |4        |0    |1    |12   |3    |24   |44405     |44020       |4834
+  4Mb      |4Mb      |4        |0    |1    |14   |3    |28   |44704     |44305       |13888
+  16Mb     |16Mb     |4        |0    |1    |16   |3    |32   |44879     |44683       |49267
+  64Mb     |64Mb     |4        |0    |1    |18   |3    |36   |44840     |44734       |200312
+  100Mb    |100Mb    |4        |0    |1    |20   |3    |40   |6942      |6934        |312600
+  400Mb    |400Mb    |4        |0    |1    |20   |3    |40   |108490    |108355      |1453171
+  1600Mb   |1600Mb   |4        |0    |1    |20   |3    |40   |1744935   |1742740     |5916841
 
 Table 1 Low Alignment, phase 1 edit distance e1=0
 
