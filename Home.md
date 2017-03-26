@@ -284,21 +284,21 @@ w=aadcbcd
 
 v:  
 h-&gt;a-&gt;b-&gt;c startOffset=0, cacheStructure=3  
-&nbsp;&nbsp;&nbsp;-&gt;c-&gt;d startOffset=4, cacheStructure=7  
-&nbsp;&nbsp;&nbsp;-&gt;d-&gt;b startOffset=8  
+___-&gt;c-&gt;d startOffset=4, cacheStructure=7  
+___-&gt;d-&gt;b startOffset=8  
 -&gt;b-&gt;c-&gt;d startOffset=1, cacheStructure=4  
-&nbsp;-&gt;a-&gt;d startOffset=7, cacheStructure=10  
-&nbsp;-&gt;c-&gt;d-&gt;a startOffset=2, cacheStructure=5  
-&nbsp;&nbsp;&nbsp;-&gt;d-&gt;b startOffset=5, cacheStructure=8  
-&nbsp;-&gt;d-&gt;a-&gt;c startOffset=3, cacheStructure=6  
-&nbsp;&nbsp;&nbsp;-&gt;b-&gt;a startOffset=6, cacheStructure=9  
+_-&gt;a-&gt;d startOffset=7, cacheStructure=10  
+_-&gt;c-&gt;d-&gt;a startOffset=2, cacheStructure=5  
+___-&gt;d-&gt;b startOffset=5, cacheStructure=8  
+_-&gt;d-&gt;a-&gt;c startOffset=3, cacheStructure=6  
+___-&gt;b-&gt;a startOffset=6, cacheStructure=9  
 
 w:  
 h-&gt;a-&gt;a-&gt;d startOffset=0, cacheStructure=3  
-&nbsp;&nbsp;&nbsp;-&gt;d-&gt;c startOffset=1, cacheStructure=4  
-&nbsp;-&gt;d-&gt;c-&gt;b startOffset=2, cacheStructure=5  
-&nbsp;-&gt;c-&gt;b-&gt;c startOffset=3, cacheStructure=6  
-&nbsp;-&gt;b-&gt;c-&gt;d startOffset=4  
+___-&gt;d-&gt;c startOffset=1, cacheStructure=4  
+_-&gt;d-&gt;c-&gt;b startOffset=2, cacheStructure=5  
+_-&gt;c-&gt;b-&gt;c startOffset=3, cacheStructure=6  
+_-&gt;b-&gt;c-&gt;d startOffset=4  
 
 We traverse w against v for a maximum edit distance of 1 and distance of
 k1=3. We can search in any order so long as all paths are crossed. As an
@@ -320,6 +320,7 @@ To avoid comparison of the same nodes with an equal or greater edit
 distance (wt.misses), we check for an equivalent previous node pair and
 check the edit distance before pushing it on the queue for a future
 comparison ( WtQ::insert(…) method of Figure 1).
+...
 
 Wt wtWI(0,searchNd); //e.g. searchNd contains w\[0\] for char ‘a’
 
@@ -507,6 +508,7 @@ return;
 \_onQ\[proc\]=wt.\_misses;
 
 }
+...
 
 Figure 1 Pseudocode to search one suffix tree against another
 
